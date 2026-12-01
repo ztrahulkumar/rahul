@@ -1,0 +1,1360 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Your Name – Designer, Video Editor & Web Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Your Name: graphic design, video editing, website design and development."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #f6f5f0;
+        --white: #fff;
+        --ink: #16161a;
+        --muted: #5e5e68;
+        --line: #deddd6;
+        --blue: #2140ff;
+        --mark: #ffd84d;
+        --pink: #ff6b9a;
+        --mint: #27c79a;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 76px;
+      }
+      body {
+        font-family: "DM Sans", system-ui, sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+        line-height: 1.7;
+        font-size: 1.05rem;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Bricolage Grotesque", "DM Sans", sans-serif;
+        line-height: 1.08;
+        letter-spacing: -0.025em;
+      }
+      a {
+        color: inherit;
+      }
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 28px;
+      }
+      section {
+        padding: 92px 0;
+      }
+      .head {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: end;
+        margin-bottom: 46px;
+      }
+      .head h2 {
+        font-size: clamp(2rem, 4vw, 3.1rem);
+        font-weight: 800;
+      }
+      .head p {
+        max-width: 42ch;
+        justify-self: end;
+        opacity: 0.8;
+      }
+      :focus-visible {
+        outline: 3px solid var(--mark);
+        outline-offset: 3px;
+      }
+      .btn {
+        background: linear-gradient(135deg, var(--pink), var(--mark));
+        display: inline-block;
+        padding: 14px 26px;
+        border-radius: 8px;
+        color: var(--ink);
+        text-decoration: none;
+        font-weight: 700;
+        /* border: 2px solid var(--mark); */
+        transition: transform 0.2s;
+      }
+      .btn:hover {
+        transform: translateY(-3px);
+      }
+      .btn.line {
+        background: transparent;
+        color: inherit;
+        border-color: currentColor;
+      }
+      /* nav */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: var(--ink);
+        color: #fff;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 68px;
+      }
+      .logo {
+        display: flex;
+        font-family: "Bricolage Grotesque";
+        font-weight: 800;
+        font-size: 1.25rem;
+        text-decoration: none;
+      }
+      .logo img {
+        width: 100%;
+        height: 60px;
+      }
+      nav ul {
+        display: flex;
+        gap: 32px;
+        list-style: none;
+      }
+      nav ul a {
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.97rem;
+        opacity: 0.85;
+      }
+      nav ul a:hover {
+        opacity: 1;
+        color: var(--mark);
+      }
+      /* hero */
+      .hero {
+        background: var(--blue);
+        color: #fff;
+        padding: 80px 0 0;
+        overflow: hidden;
+        position: relative;
+        isolation: isolate;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: -4%;
+        z-index: -3;
+        background-size: cover;
+        background-position: center;
+        opacity: 0;
+        transition: opacity 1.2s;
+        animation: kb 26s ease-in-out infinite alternate;
+      }
+      .hero-bg.on {
+        opacity: 1;
+      }
+      .hero-ov {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        background: linear-gradient(
+          115deg,
+          rgba(33, 64, 255, 0.86) 0%,
+          rgba(33, 64, 255, 0.62) 55%,
+          rgba(33, 64, 255, 0.38) 100%
+        );
+      }
+      .shape {
+        position: absolute;
+        z-index: -1;
+        border-radius: 50%;
+      }
+      .s1 {
+        width: 150px;
+        height: 150px;
+        border: 18px solid var(--mark);
+        right: 6%;
+        top: 12%;
+        opacity: 0.9;
+        animation: float 9s ease-in-out infinite;
+      }
+      .s2 {
+        width: 64px;
+        height: 64px;
+        background: var(--pink);
+        left: 46%;
+        bottom: 12%;
+        animation: float 7s ease-in-out infinite reverse;
+      }
+      .s3 {
+        width: 26px;
+        height: 26px;
+        background: var(--mint);
+        left: 4%;
+        top: 20%;
+        animation: float 6s ease-in-out infinite;
+      }
+      @keyframes kb {
+        from {
+          transform: scale(1) translate(0, 0);
+        }
+        to {
+          transform: scale(1.12) translate(-2%, -1.5%);
+        }
+      }
+      @keyframes float {
+        50% {
+          translate: 0 -22px;
+          rotate: 12deg;
+        }
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          translate: 0 34px;
+        }
+        to {
+          opacity: 1;
+          translate: 0 0;
+        }
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          scale: 0.82;
+        }
+        to {
+          opacity: 1;
+          scale: 1;
+        }
+      }
+      @keyframes bob {
+        50% {
+          translate: 0 -14px;
+        }
+      }
+      @keyframes slide {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      .hero h1 {
+        animation: rise 0.9s 0.1s both;
+      }
+      .hero p {
+        animation: rise 0.9s 0.3s both;
+      }
+      .hero .actions {
+        animation: rise 0.9s 0.5s both;
+      }
+      .hero h1 span {
+        display: inline-block;
+        animation: wave 3.2s 1.2s ease-in-out infinite;
+      }
+      @keyframes wave {
+        50% {
+          transform: rotate(-2deg) scale(1.04);
+        }
+      }
+      .hero .top {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        gap: 56px;
+        align-items: center;
+      }
+      .hero h1 {
+        font-size: clamp(2.7rem, 6.4vw, 5rem);
+        font-weight: 800;
+        margin-bottom: 24px;
+      }
+      .hero h1 span {
+        color: var(--mark);
+      }
+      .hero p {
+        font-size: 1.18rem;
+        max-width: 44ch;
+        margin-bottom: 32px;
+        opacity: 0.92;
+      }
+      .actions {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .hero .btn.line {
+        color: #fff;
+      }
+      .collage {
+        position: relative;
+        aspect-ratio: 1/0.92;
+        margin-bottom: -1px;
+      }
+      .c {
+        position: absolute;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(8, 16, 90, 0.45);
+        border: 4px solid #fff;
+        background: #fff;
+      }
+      .c .ph {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font-family: "Bricolage Grotesque";
+        font-weight: 700;
+        color: #fff;
+        font-size: 1rem;
+        text-align: center;
+        padding: 10px;
+      }
+      .c img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+      }
+      .c {
+        animation:
+          pop 0.9s both,
+          bob 6s ease-in-out infinite;
+      }
+      .c1 {
+        animation-delay: 0.4s, 1.3s;
+      }
+      .c2 {
+        animation-delay: 0.6s, 1.6s;
+        animation-duration: 0.9s, 7s;
+      }
+      .c3 {
+        animation-delay: 0.8s, 1.9s;
+        animation-duration: 0.9s, 5.5s;
+      }
+      .c1 {
+        left: 0;
+        top: 4%;
+        width: 74%;
+        aspect-ratio: 16/10;
+        transform: rotate(-3deg);
+      }
+      .c1 .ph {
+        background: linear-gradient(135deg, #ff6b9a, #ff9a6b);
+      }
+      .c2 {
+        right: 0;
+        bottom: 6%;
+        width: 40%;
+        aspect-ratio: 3/4;
+        transform: rotate(4deg);
+        z-index: 2;
+      }
+      .c2 .ph {
+        background: linear-gradient(135deg, #27c79a, #1f9d84);
+      }
+      .c3 {
+        left: 6%;
+        bottom: 2%;
+        width: 46%;
+        aspect-ratio: 16/9;
+        transform: rotate(2deg);
+        z-index: 3;
+      }
+      .c3 .ph {
+        background: linear-gradient(135deg, #16161a, #3a3a5a);
+      }
+      .c3::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: #fff;
+      }
+      .c3::before {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        margin: auto;
+        margin-left: calc(50% - 8px);
+        width: 0;
+        height: 0;
+        border-style: solid;
+        border-width: 9px 0 9px 14px;
+        border-color: transparent transparent transparent var(--ink);
+      }
+      .marquee {
+        background: var(--mark);
+        color: var(--ink);
+        overflow: hidden;
+        white-space: nowrap;
+        border-block: 2px solid var(--ink);
+      }
+      .marquee div {
+        display: inline-flex;
+        animation: slide 26s linear infinite;
+      }
+      .marquee span {
+        font-family: "Bricolage Grotesque";
+        font-weight: 800;
+        font-size: 1.25rem;
+        padding: 14px 26px;
+      }
+      .marquee span::after {
+        content: "✦";
+        margin-left: 52px;
+        color: var(--blue);
+      }
+      .marquee:hover div {
+        animation-play-state: paused;
+      }
+      .rv {
+        opacity: 0;
+        transform: translateY(34px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .rv.in {
+        opacity: 1;
+        transform: none;
+      }
+      .project,
+      .dcard,
+      .vcard,
+      .skills div {
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+      .skills div:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.1);
+      }
+      .dcard:hover,
+      .vcard:hover {
+        transform: translateY(-6px);
+      }
+      .statbar {
+        background: var(--ink);
+        color: #fff;
+      }
+      .statbar .wrap {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .statbar div {
+        padding: 26px 0;
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+      }
+      .statbar b {
+        font-family: "Bricolage Grotesque";
+        font-size: 2.2rem;
+        color: var(--mark);
+      }
+      .statbar span {
+        opacity: 0.8;
+      }
+      /* about */
+      .about {
+        display: grid;
+        grid-template-columns: 5fr 7fr;
+        gap: 64px;
+        align-items: start;
+      }
+      .photo {
+        aspect-ratio: 4/5;
+        border-radius: 14px;
+        overflow: hidden;
+        background: linear-gradient(135deg, var(--pink), var(--mark));
+        display: grid;
+        place-items: center;
+        font-family: "Bricolage Grotesque";
+        font-weight: 700;
+        position: relative;
+      }
+      .photo img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .about h2 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 800;
+        margin-bottom: 22px;
+      }
+      .about p {
+        margin-bottom: 16px;
+        max-width: 56ch;
+        color: #33333a;
+      }
+      .skills {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-top: 34px;
+      }
+      .skills div {
+        padding: 18px 18px 16px;
+        border-radius: 10px;
+        border-top: 5px solid var(--blue);
+        background: var(--white);
+      }
+      .skills div:nth-child(2) {
+        border-color: var(--pink);
+      }
+      .skills div:nth-child(3) {
+        border-color: var(--mint);
+      }
+      .skills h3 {
+        font-size: 1.05rem;
+        margin-bottom: 4px;
+      }
+      .skills p {
+        font-size: 0.9rem;
+        color: var(--muted);
+        margin: 0;
+      }
+      /* thumbs */
+      .thumb {
+        position: relative;
+        display: block;
+        width: 100%;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+        overflow: hidden;
+        color: #fff;
+        font: inherit;
+      }
+      .thumb .ph {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font-family: "Bricolage Grotesque";
+        font-weight: 700;
+        font-size: 1.1rem;
+        text-align: center;
+        padding: 16px;
+      }
+      .thumb img,
+      .thumb video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+      }
+      .thumb:hover img,
+      .thumb:hover video {
+        transform: scale(1.05);
+      }
+      .chip {
+        position: absolute;
+        z-index: 2;
+        left: 14px;
+        bottom: 14px;
+        background: var(--white);
+        color: var(--ink);
+        padding: 6px 14px;
+        border-radius: 99px;
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+      .play {
+        position: absolute;
+        z-index: 2;
+        inset: 0;
+        margin: auto;
+        width: 66px;
+        height: 66px;
+        border-radius: 50%;
+        background: var(--mark);
+        display: grid;
+        place-items: center;
+        transition: transform 0.25s;
+      }
+      .play::before {
+        content: "";
+        margin-left: 5px;
+        border-style: solid;
+        border-width: 11px 0 11px 17px;
+        border-color: transparent transparent transparent var(--ink);
+      }
+      .thumb:hover .play {
+        transform: scale(1.12);
+      }
+      /* projects */
+      #projects {
+        background: var(--white);
+      }
+      .project {
+        display: grid;
+        grid-template-columns: 7fr 5fr;
+        gap: 48px;
+        align-items: center;
+        padding: 38px 0;
+        border-top: 1px solid var(--line);
+      }
+      .project:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .project .thumb {
+        aspect-ratio: 16/10;
+        border-radius: 12px;
+      }
+      .project .thumb img {
+        object-position: top;
+      }
+      .project h3 {
+        font-size: 1.9rem;
+        margin-bottom: 10px;
+      }
+      .project p {
+        color: #3a3a42;
+        margin-bottom: 14px;
+        max-width: 42ch;
+      }
+      .tech {
+        display: inline-block;
+        font-size: 0.85rem;
+        font-weight: 700;
+        background: var(--mark);
+        padding: 3px 12px;
+        border-radius: 99px;
+        margin-bottom: 18px;
+      }
+      .links {
+        display: flex;
+        gap: 22px;
+      }
+      .links a {
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        text-decoration-thickness: 2px;
+      }
+      .links a:hover {
+        color: var(--blue);
+      }
+      /* design */
+      .filters {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 28px;
+        flex-wrap: wrap;
+      }
+      .filters button {
+        font: inherit;
+        font-weight: 500;
+        font-size: 0.95rem;
+        padding: 8px 18px;
+        border-radius: 99px;
+        border: 2px solid var(--ink);
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .filters button[aria-pressed="true"] {
+        background: var(--ink);
+        color: var(--paper);
+      }
+      .grid3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+      .dcard .thumb {
+        aspect-ratio: 4/3;
+        border-radius: 10px;
+      }
+      .dcard .cap {
+        padding-top: 10px;
+        font-size: 0.95rem;
+        color: var(--muted);
+      }
+      /* videos */
+      #videos {
+        background: var(--ink);
+        color: #fff;
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+      }
+      .vcard .thumb {
+        aspect-ratio: 16/9;
+        border-radius: 12px;
+      }
+      .vcard h3 {
+        font-size: 1.25rem;
+        margin: 14px 0 4px;
+      }
+      .vcard p {
+        opacity: 0.7;
+        font-size: 0.97rem;
+      }
+      /* contact */
+      .contact {
+        background: var(--mark);
+        padding: 96px 0 80px;
+      }
+      .contact h2 {
+        font-size: clamp(2.4rem, 6vw, 4.6rem);
+        font-weight: 800;
+        max-width: 14ch;
+        margin-bottom: 22px;
+      }
+      .contact p {
+        max-width: 46ch;
+        margin-bottom: 28px;
+      }
+      .mail {
+        display: inline-block;
+        font-family: "Bricolage Grotesque";
+        font-weight: 800;
+        font-size: clamp(1.3rem, 3vw, 2rem);
+        text-decoration: underline;
+        text-decoration-thickness: 5px;
+        text-underline-offset: 6px;
+        margin-bottom: 28px;
+        word-break: break-all;
+      }
+      .mail:hover {
+        color: var(--blue);
+      }
+      .social {
+        display: flex;
+        gap: 26px;
+        flex-wrap: wrap;
+      }
+      .social a {
+        font-weight: 700;
+      }
+      footer {
+        background: var(--ink);
+        color: #aaa;
+        padding: 22px 0;
+        font-size: 0.92rem;
+      }
+      /* modal */
+      #modal {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background: rgba(15, 15, 18, 0.95);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 60px 76px;
+      }
+      #modal.open {
+        display: flex;
+      }
+      #stage {
+        max-width: 1100px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+      #stage img {
+        max-width: 100%;
+        max-height: 80vh;
+        border-radius: 8px;
+      }
+      #stage video {
+        width: 100%;
+        max-height: 80vh;
+        border-radius: 8px;
+        background: #000;
+      }
+      #cap {
+        color: #d4d4da;
+        text-align: center;
+      }
+      .mb {
+        position: absolute;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: 0;
+        background: #fff;
+        color: #17171b;
+        font-size: 1.3rem;
+        cursor: pointer;
+      }
+      .mb:hover {
+        background: var(--mark);
+      }
+      #x {
+        top: 16px;
+        right: 18px;
+      }
+      #pv {
+        left: 16px;
+        top: 50%;
+      }
+      #nx {
+        right: 16px;
+        top: 50%;
+      }
+      @media (max-width: 900px) {
+        nav ul {
+          display: none;
+        }
+        section {
+          padding: 64px 0;
+        }
+        .head,
+        .hero .top,
+        .about,
+        .project {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+        .head p {
+          justify-self: start;
+        }
+        .hero {
+          padding-top: 56px;
+        }
+        .collage {
+          max-width: 520px;
+        }
+        .photo {
+          max-width: 380px;
+        }
+        .skills,
+        .grid2 {
+          grid-template-columns: 1fr;
+        }
+        .grid3 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .statbar .wrap {
+          grid-template-columns: 1fr;
+          padding-block: 8px;
+        }
+        .statbar div {
+          padding: 10px 0;
+        }
+        #modal {
+          padding: 64px 14px;
+        }
+        #pv,
+        #nx {
+          top: auto;
+          bottom: 12px;
+        }
+      }
+      @media (max-width: 540px) {
+        .grid3 {
+          grid-template-columns: 1fr;
+        }
+        .wrap {
+          padding: 0 20px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+        .rv {
+          opacity: 1;
+          transform: none;
+        }
+        .hero-bg {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <nav>
+          <a class="logo" href="#top"><img src="./images/logo-2.png" /></a>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Websites</a></li>
+            <li><a href="#design">Design</a></li>
+            <li><a href="#videos">Videos</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+          <a
+            class="btn"
+            href="#contact"
+            style="padding: 8px 20px; font-size: 0.95rem"
+            >Hire me</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" style="padding-bottom: 0">
+        <!-- Hero background image: set in the EDIT section below (hero.background) -->
+        <div
+          class="hero-bg"
+          id="heroBg"
+          style="background-image: url(./images/Hero_Banner.png)"
+        >
+          hlo
+        </div>
+        <div class="hero-ov"></div>
+        <span class="shape s1"></span><span class="shape s2"></span
+        ><span class="shape s3"></span>
+        <div class="wrap">
+          <div class="top">
+            <div>
+              <h1>
+                Hi, I’m Your Name. I make <span>designs, videos</span> and
+                websites.
+              </h1>
+              <p>
+                I started with graphic design, moved into video editing, and now
+                I also build complete websites for small businesses. Here is the
+                work I am proudest of.
+              </p>
+              <div class="actions">
+                <a class="btn" href="#projects">See my work</a>
+                <a class="btn line" href="resume.pdf">Download resume</a>
+              </div>
+            </div>
+            <!-- 3 boxes: images are set in the EDIT section below (hero.website / hero.design / hero.video) -->
+            <div class="collage" id="collage"></div>
+          </div>
+        </div>
+      </section>
+      <div class="statbar">
+        <div class="wrap">
+          <div>
+            <b data-n="5" data-s="+">5+</b><span>client websites, live</span>
+          </div>
+          <div>
+            <b data-n="50" data-s="+">50+</b><span>graphic designs</span>
+          </div>
+          <div><b data-n="20" data-s="+">20+</b><span>videos edited</span></div>
+        </div>
+      </div>
+      <div class="marquee" aria-hidden="true">
+        <div>
+          <span>Graphic Design</span><span>Video Editing</span
+          ><span>Website Design</span><span>Web Development</span
+          ><span>Logo &amp; Branding</span><span>Social Media</span>
+          <span>Graphic Design</span><span>Video Editing</span
+          ><span>Website Design</span><span>Web Development</span
+          ><span>Logo &amp; Branding</span><span>Social Media</span>
+        </div>
+      </div>
+
+      <section id="about">
+        <div class="wrap about">
+          <div class="photo">
+            <span>Your photo</span
+            ><img
+              src="images/profile.jpg"
+              alt="Portrait of Your Name"
+              onerror="this.remove()"
+            />
+          </div>
+          <div>
+            <h2>A little about me</h2>
+            <p>
+              I’m Your Name, based in Delhi. I enjoy turning a rough idea into
+              something people can see and use, whether that is a logo, a promo
+              video or a full website.
+            </p>
+            <p>
+              Every client website you see here was designed and coded by me,
+              from the first sketch to going live. I care about clean layouts,
+              fast loading and work that is easy to update.
+            </p>
+            <div class="skills">
+              <div>
+                <h3>Graphic design</h3>
+                <p>Photoshop, Illustrator, Canva</p>
+              </div>
+              <div>
+                <h3>Video editing</h3>
+                <p>Premiere Pro, After Effects, CapCut</p>
+              </div>
+              <div>
+                <h3>Web development</h3>
+                <p>HTML, CSS, JavaScript, Figma</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="wrap">
+          <div class="head">
+            <h2>Websites I built for clients</h2>
+            <p>
+              Click a screenshot to see the whole page, or open the live
+              website.
+            </p>
+          </div>
+          <div id="projectList"></div>
+        </div>
+      </section>
+
+      <section id="design">
+        <div class="wrap">
+          <div class="head">
+            <h2>Design work</h2>
+            <p>
+              Logos, social media posts and posters. Click any design to see it
+              full size.
+            </p>
+          </div>
+          <div class="filters" role="group" aria-label="Filter designs">
+            <button aria-pressed="true" data-f="all">All</button>
+            <button aria-pressed="false" data-f="logo">Logos</button>
+            <button aria-pressed="false" data-f="social">Social media</button>
+            <button aria-pressed="false" data-f="print">
+              Posters and print
+            </button>
+          </div>
+          <div class="grid3" id="gallery"></div>
+        </div>
+      </section>
+
+      <section id="videos">
+        <div class="wrap">
+          <div class="head">
+            <h2>Videos I edited</h2>
+            <p>Click a video to watch it in a bigger player.</p>
+          </div>
+          <div class="grid2" id="videoList"></div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact">
+        <div class="wrap">
+          <h2>Want to work together?</h2>
+          <p>
+            I’m open to full-time roles and freelance projects. Send me an email
+            and I will reply within a day.
+          </p>
+          <a class="mail" href="mailto:youremail@example.com"
+            >youremail@example.com</a
+          >
+          <div class="social">
+            <a href="https://github.com/yourusername">GitHub</a>
+            <a href="https://linkedin.com/in/yourusername">LinkedIn</a>
+            <a href="tel:+910000000000">+91 00000 00000</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">© <span id="yr"></span> Your Name</div>
+    </footer>
+
+    <div id="modal" role="dialog" aria-modal="true" aria-label="Preview">
+      <button class="mb" id="x" aria-label="Close">✕</button>
+      <button class="mb" id="pv" aria-label="Previous">‹</button>
+      <button class="mb" id="nx" aria-label="Next">›</button>
+      <div id="stage"></div>
+    </div>
+
+    <script>
+      /* ============ EDIT ONLY THIS PART ============ */
+      /* BANNER: background image + the 3 boxes on the right (Website, Design, Video) */
+      const hero = {
+        background: "images/Hero_Banner.webp", // wide image, 1920x1080 recommended (if missing, images/banner.svg is used)
+        website: "images/website-2.webp", // box 1: website screenshot
+        design: "images/design-2.webp", // box 2: design / poster (portrait works best)
+        video: "images/video-2.webp", // box 3: video thumbnail
+      };
+
+      const projects = [
+        {
+          title: "Client Website 1",
+          desc: "A business website with services, photo gallery and a contact form. Works on phone and desktop.",
+          tech: "HTML, CSS, JavaScript",
+          img: "images/project1.jpg",
+          live: "https://example.com",
+          code: "https://github.com/yourusername/project1",
+        },
+        {
+          title: "Client Website 2",
+          desc: "A landing page for an online store, built to bring in more enquiries.",
+          tech: "HTML, CSS, JavaScript",
+          img: "images/project2.jpg",
+          live: "https://example.com",
+          code: "",
+        },
+        {
+          title: "Client Website 3",
+          desc: "A company website with about, services and team pages.",
+          tech: "WordPress",
+          img: "images/project3.jpg",
+          live: "https://example.com",
+          code: "",
+        },
+        {
+          title: "Client Website 4",
+          desc: "A portfolio website for a photographer with a big image gallery.",
+          tech: "HTML, CSS, JavaScript",
+          img: "images/project4.jpg",
+          live: "https://example.com",
+          code: "",
+        },
+      ];
+      const designs = [
+        {
+          src: "images/design1.jpg",
+          cat: "logo",
+          cap: "Logo for a local brand",
+        },
+        { src: "images/design2.jpg", cat: "social", cap: "Instagram post set" },
+        { src: "images/design3.jpg", cat: "print", cap: "Event poster" },
+        { src: "images/design4.jpg", cat: "logo", cap: "Brand identity" },
+        {
+          src: "images/design5.jpg",
+          cat: "social",
+          cap: "Social media banner",
+        },
+        { src: "images/design6.jpg", cat: "print", cap: "Brochure design" },
+      ];
+      const videos = [
+        {
+          src: "videos/video1.mp4",
+          poster: "images/video1-thumb.jpg",
+          title: "Brand promo video",
+          desc: "Edited in Premiere Pro, with motion graphics.",
+        },
+        {
+          src: "videos/video2.mp4",
+          poster: "images/video2-thumb.jpg",
+          title: "Instagram reel",
+          desc: "A short vertical video with captions and sound.",
+        },
+      ];
+      /* ============================================= */
+
+      const $ = (s) => document.querySelector(s);
+      const esc = (s) =>
+        String(s).replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+      const tints = [
+        "linear-gradient(135deg,#FF6B9A,#FF9A6B)",
+        "linear-gradient(135deg,#27C79A,#1B8F7A)",
+        "linear-gradient(135deg,#6C5CFF,#2140FF)",
+        "linear-gradient(135deg,#FFB020,#FF6B3D)",
+        "linear-gradient(135deg,#2B2B4A,#16161A)",
+        "linear-gradient(135deg,#00B8D9,#2140FF)",
+      ];
+      const bg = (i) => `style="background:${tints[i % tints.length]}"`;
+
+      const fb = (src, alt) =>
+        `<img src="${esc(src)}" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${esc(alt)}'}else{this.remove()}">`;
+      $("#collage").innerHTML = `
+ <div class="c c1"><div class="ph">Website</div>${fb(hero.website, projects[0].img)}</div>
+ <div class="c c2"><div class="ph">Design</div>${fb(hero.design, designs[1].src)}</div>
+ <div class="c c3"><div class="ph">Video</div>${fb(hero.video, videos[0].poster)}</div>`;
+
+      $("#projectList").innerHTML = projects
+        .map(
+          (p, i) => `
+ <article class="project">
+  <button class="thumb" ${bg(i)} data-open="p${i}" aria-label="View ${esc(p.title)} full page"><span class="ph">${esc(p.title)}</span><img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy" onerror="this.remove()"><span class="chip">View full page</span></button>
+  <div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><span class="tech">${esc(p.tech)}</span>
+   <div class="links"><a href="${esc(p.live)}" target="_blank" rel="noopener">Visit website</a>${p.code ? `<a href="${esc(p.code)}" target="_blank" rel="noopener">View code</a>` : ""}</div></div>
+ </article>`,
+        )
+        .join("");
+
+      $("#gallery").innerHTML = designs
+        .map(
+          (d, i) => `
+ <figure class="dcard" data-cat="${d.cat}">
+  <button class="thumb" ${bg(i + 2)} data-open="d${i}" aria-label="View ${esc(d.cap)}"><span class="ph">${esc(d.cap)}</span><img src="${esc(d.src)}" alt="${esc(d.cap)}" loading="lazy" onerror="this.remove()"><span class="chip">View full size</span></button>
+  <figcaption class="cap">${esc(d.cap)}</figcaption></figure>`,
+        )
+        .join("");
+
+      $("#videoList").innerHTML = videos
+        .map(
+          (v, i) => `
+ <article class="vcard">
+  <button class="thumb" ${bg(i + 4)} data-open="v${i}" aria-label="Play ${esc(v.title)}"><span class="ph"></span><video src="${esc(v.src)}#t=0.8" poster="${esc(v.poster)}" preload="metadata" muted playsinline></video><span class="play"></span></button>
+  <h3>${esc(v.title)}</h3><p>${esc(v.desc)}</p></article>`,
+        )
+        .join("");
+
+      document.querySelectorAll(".filters button").forEach((b) =>
+        b.addEventListener("click", () => {
+          document
+            .querySelectorAll(".filters button")
+            .forEach((x) => x.setAttribute("aria-pressed", x === b));
+          document
+            .querySelectorAll("#gallery figure")
+            .forEach(
+              (f) =>
+                (f.hidden =
+                  b.dataset.f !== "all" && f.dataset.cat !== b.dataset.f),
+            );
+        }),
+      );
+
+      /* viewer: full image or video player */
+      const items = [
+        ...projects.map((p) => ({ t: "img", src: p.img, cap: p.title })),
+        ...designs.map((d) => ({ t: "img", src: d.src, cap: d.cap })),
+        ...videos.map((v) => ({
+          t: "vid",
+          src: v.src,
+          poster: v.poster,
+          cap: v.title,
+        })),
+      ];
+      const groups = {
+        p: [0, projects.length],
+        d: [projects.length, projects.length + designs.length],
+        v: [projects.length + designs.length, items.length],
+      };
+      let cur = 0,
+        grp = "d";
+      const modal = $("#modal"),
+        stage = $("#stage");
+      function show(i) {
+        cur = i;
+        const it = items[i];
+        stage.innerHTML =
+          (it.t === "img"
+            ? `<img src="${esc(it.src)}" alt="${esc(it.cap)}">`
+            : `<video src="${esc(it.src)}" poster="${esc(it.poster)}" controls autoplay playsinline></video>`) +
+          `<div id="cap">${esc(it.cap)}</div>`;
+        const [a, b] = groups[grp];
+        $("#pv").style.display = $("#nx").style.display =
+          b - a > 1 ? "" : "none";
+      }
+      function openItem(key) {
+        grp = key[0];
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+        show(+key.slice(1) + groups[grp][0]);
+        $("#x").focus();
+      }
+      function close() {
+        modal.classList.remove("open");
+        stage.innerHTML = "";
+        document.body.style.overflow = "";
+      }
+      function step(d) {
+        const [a, b] = groups[grp];
+        show(a + ((cur - a + d + (b - a)) % (b - a)));
+      }
+      document.addEventListener("click", (e) => {
+        const o = e.target.closest("[data-open]");
+        if (o) openItem(o.dataset.open);
+      });
+      $("#x").onclick = close;
+      $("#pv").onclick = () => step(-1);
+      $("#nx").onclick = () => step(1);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) close();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (!modal.classList.contains("open")) return;
+        if (e.key === "Escape") close();
+        if (e.key === "ArrowLeft") step(-1);
+        if (e.key === "ArrowRight") step(1);
+      });
+      $("#yr").textContent = new Date().getFullYear();
+
+      /* hero background image: your image first, else the default banner.svg */
+      (function () {
+        const list = [hero.background, "images/banner.svg"];
+        (function tryNext(i) {
+          if (i >= list.length) return;
+          const im = new Image();
+          im.onload = () => {
+            const b = $("#heroBg");
+            b.style.backgroundImage = `url("${list[i]}")`;
+            requestAnimationFrame(() => b.classList.add("on"));
+          };
+          im.onerror = () => tryNext(i + 1);
+          im.src = list[i];
+        })(0);
+      })();
+
+      /* scroll reveal + count-up numbers */
+      (function () {
+        const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+        if (still || !("IntersectionObserver" in window)) return;
+        const targets = document.querySelectorAll(
+          ".head,.about>*,.skills div,.project,.dcard,.vcard,.contact>.wrap>*",
+        );
+        targets.forEach((el, i) => {
+          el.classList.add("rv");
+          el.style.transitionDelay = (i % 3) * 90 + "ms";
+        });
+        const io = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("in");
+                io.unobserve(e.target);
+              }
+            }),
+          { threshold: 0.12 },
+        );
+        targets.forEach((t) => io.observe(t));
+        const co = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (!e.isIntersecting) return;
+              co.unobserve(e.target);
+              const n = +e.target.dataset.n,
+                sfx = e.target.dataset.s || "",
+                t0 = performance.now();
+              (function tick(t) {
+                const k = Math.min((t - t0) / 1400, 1);
+                e.target.textContent =
+                  Math.round(n * (1 - Math.pow(1 - k, 3))) + sfx;
+                if (k < 1) requestAnimationFrame(tick);
+              })(t0);
+            }),
+          { threshold: 0.6 },
+        );
+        document.querySelectorAll("[data-n]").forEach((b) => co.observe(b));
+      })();
+    </script>
+  </body>
+</html>
